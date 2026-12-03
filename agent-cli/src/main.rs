@@ -10,7 +10,7 @@ use std::process::{Command, ExitCode};
 
 fn print_banner() {
     println!("╔════════════════════════════════════════════╗");
-    println!("║      SigmaOS AI & Agentic Suite (Omarchy 4+)║");
+    println!("║      SigmaOS AI & Agentic Suite (SigmaOS 4+)║");
     println!("╚════════════════════════════════════════════╝");
 }
 
