@@ -4,7 +4,7 @@
 //! Provides toolchain discovery, build-system detection (Cargo, Meson, CMake, Make),
 //! project scaffolding templates, and environment variable configuration.
 //!
-//! Inspired by Omarchy's hacker-first developer setup, Hyprland's build scripts,
+//! SigmaOS-native component's hacker-first developer setup, Hyprland's build scripts,
 //! and Catppuccin Mocha's syntax theme integration.
 //!
 //! Principles: zero external dependencies, robust path validation, pure `std`, zero `unsafe`.

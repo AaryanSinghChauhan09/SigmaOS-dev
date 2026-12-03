@@ -1,0 +1,12 @@
+[component]
+name = "sigmaos-dev"
+kind = "component"
+version = "0.1.0"
+license = "GPL-3.0-or-later"
+id = "sigmaos-dev"
+description = "SigmaOS sigmaos-dev component"
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"

@@ -3,7 +3,7 @@
 
 //! SigmaOS Fish Shell Configuration & Plugin Manager
 //!
-//! Inspired by the Omarchy opinionated Linux setup, Hyprland tiling compositor,
+//! SigmaOS-native component
 //! and the Catppuccin Mocha colour palette — this module delivers a fully
 //! declarative model for managing fish shell configuration: functions,
 //! abbreviations, keybindings, plugin lifecycle (install/update/remove via URL),
