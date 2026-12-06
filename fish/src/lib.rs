@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later OR Apache-2.0
 #![forbid(unsafe_code)]
 
 //! SigmaOS Fish Shell Configuration & Plugin Manager

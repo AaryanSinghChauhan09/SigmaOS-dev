@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-quickshell — SigmaOS quickshell component SigmaOS-native component
 //!
 //! SigmaOS/Hyprland-style shell config: monitors, keybinds, exec-once; fail-fast validation, deterministic render.

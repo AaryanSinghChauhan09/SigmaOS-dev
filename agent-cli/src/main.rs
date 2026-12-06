@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS Agent CLI Dispatcher & Runtime Manager
 //! Unified interface for universal coding agents, usage tracking, local LLMs, and crash diagnostics.
 

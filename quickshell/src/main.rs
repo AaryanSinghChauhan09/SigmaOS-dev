@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-quickshell CLI daemon & QML validator
 //! Provides runtime management and syntax validation for SigmaOS Quickshell desktop shells.
 
