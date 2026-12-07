@@ -28,11 +28,19 @@ pub enum DevToolsError {
 impl fmt::Display for DevToolsError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::ToolchainNotFound(t) => write!(f, "required toolchain component not detected: '{t}'"),
-            Self::UnknownProjectTemplate(tmpl) => write!(f, "unrecognized project template: '{tmpl}'"),
-            Self::InvalidProjectName(n) => write!(f, "invalid project name: '{n}' (must be valid identifier)"),
+            Self::ToolchainNotFound(t) => {
+                write!(f, "required toolchain component not detected: '{t}'")
+            }
+            Self::UnknownProjectTemplate(tmpl) => {
+                write!(f, "unrecognized project template: '{tmpl}'")
+            }
+            Self::InvalidProjectName(n) => {
+                write!(f, "invalid project name: '{n}' (must be valid identifier)")
+            }
             Self::EmptyTargetDirectory => write!(f, "target directory must not be empty"),
-            Self::ConfigValidationFailed(msg) => write!(f, "toolchain config validation failed: {msg}"),
+            Self::ConfigValidationFailed(msg) => {
+                write!(f, "toolchain config validation failed: {msg}")
+            }
         }
     }
 }
@@ -76,7 +84,8 @@ impl ProjectTemplate {
         if !is_valid_ident(&name) {
             return Err(DevToolsError::InvalidProjectName(name));
         }
-        let cargo_toml = format!("[package]\nname = \"{name}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n");
+        let cargo_toml =
+            format!("[package]\nname = \"{name}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n");
         let main_rs = "fn main() {\n    println!(\"Hello from SigmaOS!\");\n}\n".to_string();
         Ok(Self {
             name,
@@ -94,8 +103,11 @@ impl ProjectTemplate {
         if !is_valid_ident(&name) {
             return Err(DevToolsError::InvalidProjectName(name));
         }
-        let meson_build = format!("project('{name}', 'c', version: '0.1.0')\nexecutable('{name}', 'main.c')\n");
-        let main_c = "#include <stdio.h>\nint main(void) { printf(\"Hello SigmaOS\\n\"); return 0; }\n".to_string();
+        let meson_build =
+            format!("project('{name}', 'c', version: '0.1.0')\nexecutable('{name}', 'main.c')\n");
+        let main_c =
+            "#include <stdio.h>\nint main(void) { printf(\"Hello SigmaOS\\n\"); return 0; }\n"
+                .to_string();
         Ok(Self {
             name,
             build_system: BuildSystem::Meson,
@@ -146,7 +158,9 @@ impl DevEnvironment {
     }
 
     pub fn require_tool(&self, name: &str) -> Result<&str, DevToolsError> {
-        self.installed_tools.get(name).map(|s| s.as_str())
+        self.installed_tools
+            .get(name)
+            .map(|s| s.as_str())
             .ok_or_else(|| DevToolsError::ToolchainNotFound(name.into()))
     }
 }
@@ -168,7 +182,10 @@ mod tests {
         let t = valid.unwrap();
         assert_eq!(t.build_system, BuildSystem::Cargo);
         assert_eq!(t.default_files.len(), 2);
-        assert_eq!(invalid, Err(DevToolsError::InvalidProjectName("123-bad-name".into())));
+        assert_eq!(
+            invalid,
+            Err(DevToolsError::InvalidProjectName("123-bad-name".into()))
+        );
     }
 
     #[test]
@@ -206,7 +223,10 @@ mod tests {
 
         // Assert
         assert_eq!(cargo, Ok("1.78.0"));
-        assert_eq!(missing, Err(DevToolsError::ToolchainNotFound("rustc".into())));
+        assert_eq!(
+            missing,
+            Err(DevToolsError::ToolchainNotFound("rustc".into()))
+        );
     }
 
     #[test]
@@ -223,6 +243,9 @@ mod tests {
         // Arrange
         let err = DevToolsError::ToolchainNotFound("ninja".into());
         // Act & Assert
-        assert_eq!(format!("{err}"), "required toolchain component not detected: 'ninja'");
+        assert_eq!(
+            format!("{err}"),
+            "required toolchain component not detected: 'ninja'"
+        );
     }
 }

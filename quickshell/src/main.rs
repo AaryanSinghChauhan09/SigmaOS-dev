@@ -27,13 +27,20 @@ fn main() -> ExitCode {
             }
 
             let mut valid = 0;
-            let files = ["shell.qml", "notifications.qml", "launcher.qml", "widgets.qml"];
+            let files = [
+                "shell.qml",
+                "notifications.qml",
+                "launcher.qml",
+                "widgets.qml",
+            ];
             for file in files {
                 let p = qml_dir.join(file);
                 if p.exists() {
                     match fs::read_to_string(&p) {
                         Ok(content) => {
-                            if content.contains("import Quickshell") && content.contains("import QtQuick") {
+                            if content.contains("import Quickshell")
+                                && content.contains("import QtQuick")
+                            {
                                 println!("  ✔  qml/{} — valid Quickshell component", file);
                                 valid += 1;
                             } else {
@@ -51,17 +58,18 @@ fn main() -> ExitCode {
                 println!("[✓] All {} Quickshell QML components validated.", valid);
                 ExitCode::SUCCESS
             } else {
-                eprintln!("[!] Validation incomplete ({}/{} passed)", valid, files.len());
+                eprintln!(
+                    "[!] Validation incomplete ({}/{} passed)",
+                    valid,
+                    files.len()
+                );
                 ExitCode::FAILURE
             }
         }
         "start" | "stop" | "reload" | "status" | "toggle" => {
             let script = Path::new("bin/sigmaos-quickshell");
             if script.exists() {
-                let status = Command::new("bash")
-                    .arg(script)
-                    .arg(cmd)
-                    .status();
+                let status = Command::new("bash").arg(script).arg(cmd).status();
                 match status {
                     Ok(s) if s.success() => ExitCode::SUCCESS,
                     _ => ExitCode::FAILURE,

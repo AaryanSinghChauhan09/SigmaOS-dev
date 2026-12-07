@@ -196,7 +196,11 @@ pub struct Keybinding {
 impl Keybinding {
     pub fn new(sequence: &str, command: &str) -> Result<Self> {
         let sequence = sequence.trim().to_string();
-        if sequence.is_empty() || (!sequence.starts_with("\\c") && !sequence.starts_with("\\e") && !sequence.contains('-')) {
+        if sequence.is_empty()
+            || (!sequence.starts_with("\\c")
+                && !sequence.starts_with("\\e")
+                && !sequence.contains('-'))
+        {
             return Err(FishError::InvalidBinding(sequence));
         }
         let command = command.trim().to_string();
@@ -378,7 +382,8 @@ impl FishConfigBuilder {
     }
 
     pub fn abbreviation(mut self, trigger: &str, expansion: &str) -> Result<Self> {
-        self.abbreviations.push(Abbreviation::new(trigger, expansion)?);
+        self.abbreviations
+            .push(Abbreviation::new(trigger, expansion)?);
         Ok(self)
     }
 
@@ -418,7 +423,10 @@ mod tests {
     #[test]
     fn test_theme_from_str_known() {
         // Arrange
-        let inputs = [("mocha", Theme::CatppuccinMocha), ("latte", Theme::CatppuccinLatte)];
+        let inputs = [
+            ("mocha", Theme::CatppuccinMocha),
+            ("latte", Theme::CatppuccinLatte),
+        ];
         for (s, expected) in inputs {
             // Act
             let result = Theme::from_str(s).unwrap();
@@ -450,7 +458,11 @@ mod tests {
     #[test]
     fn test_plugin_new_valid() {
         // Arrange / Act
-        let plugin = Plugin::new("jorgebucaran/fisher", "https://github.com/jorgebucaran/fisher").unwrap();
+        let plugin = Plugin::new(
+            "jorgebucaran/fisher",
+            "https://github.com/jorgebucaran/fisher",
+        )
+        .unwrap();
         // Assert
         assert_eq!(plugin.name, "jorgebucaran/fisher");
         assert_eq!(plugin.status, PluginStatus::Installed);
@@ -546,7 +558,8 @@ mod tests {
         // Arrange
         let mut cfg = FishConfigBuilder::new().build().unwrap();
         // Act
-        cfg.install_plugin("tide", "https://github.com/IlanCosman/tide").unwrap();
+        cfg.install_plugin("tide", "https://github.com/IlanCosman/tide")
+            .unwrap();
         // Assert
         assert_eq!(cfg.plugin_count(), 1);
         let installed = cfg.plugins_with_status(&PluginStatus::Installed);
@@ -571,17 +584,29 @@ mod tests {
         // Arrange
         let cfg = FishConfigBuilder::new()
             .theme(Theme::CatppuccinMocha)
-            .abbreviation("gs", "git status").unwrap()
-            .path_entry("/home/user/.local/bin").unwrap()
-            .build().unwrap();
+            .abbreviation("gs", "git status")
+            .unwrap()
+            .path_entry("/home/user/.local/bin")
+            .unwrap()
+            .build()
+            .unwrap();
 
         // Act
         let rendered = cfg.render_config_fish();
 
         // Assert
-        assert!(rendered.contains("catppuccin-mocha"), "theme header missing");
-        assert!(rendered.contains("fish_add_path /home/user/.local/bin"), "PATH missing");
-        assert!(rendered.contains("abbr --add gs 'git status'"), "abbreviation missing");
+        assert!(
+            rendered.contains("catppuccin-mocha"),
+            "theme header missing"
+        );
+        assert!(
+            rendered.contains("fish_add_path /home/user/.local/bin"),
+            "PATH missing"
+        );
+        assert!(
+            rendered.contains("abbr --add gs 'git status'"),
+            "abbreviation missing"
+        );
     }
 
     // 15. Error Display impls are non-empty
