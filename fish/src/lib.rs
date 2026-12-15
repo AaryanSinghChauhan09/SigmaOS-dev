@@ -71,9 +71,11 @@ pub enum Theme {
     Custom(String),
 }
 
-impl Theme {
+impl std::str::FromStr for Theme {
+    type Err = FishError;
+
     /// Parse a theme name string into a `Theme` variant.
-    pub fn from_str(s: &str) -> Result<Self> {
+    fn from_str(s: &str) -> Result<Self> {
         match s.trim() {
             "catppuccin-mocha" | "mocha" => Ok(Theme::CatppuccinMocha),
             "catppuccin-latte" | "latte" => Ok(Theme::CatppuccinLatte),
@@ -81,7 +83,9 @@ impl Theme {
             _ => Err(FishError::UnknownTheme(s.to_string())),
         }
     }
+}
 
+impl Theme {
     /// Return the canonical name used in fish theme config files.
     pub fn canonical_name(&self) -> &str {
         match self {
@@ -418,6 +422,7 @@ impl FishConfigBuilder {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::str::FromStr;
 
     // 1. Theme parsing – known names
     #[test]

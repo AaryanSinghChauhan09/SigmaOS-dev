@@ -89,7 +89,7 @@ fn main() -> ExitCode {
         _ => {
             print_banner();
             println!("Usage: sigmaos_agent_cli <command> [args...]");
-            println!("");
+            println!();
             println!("Commands:");
             println!("  agents, list    List all supported AI coding agents");
             println!("  run <agent>     Launch or switch active coding agent");
