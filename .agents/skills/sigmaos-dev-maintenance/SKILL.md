@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dev-maintenance
-description: Maintain SigmaOS-dev (sigmaos): SigmaOS sigmaos-dev component
+description: "Maintain SigmaOS-dev (sigmaos): SigmaOS sigmaos-dev component"
 ---
 
 # SigmaOS-dev Maintenance & Parity Skill
