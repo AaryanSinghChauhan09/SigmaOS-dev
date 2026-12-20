@@ -4,7 +4,7 @@ kind = "component"
 version = "0.1.0"
 license = "GPL-3.0-or-later"
 id = "sigmaos-dev"
-description = "SigmaOS sigmaos-dev component"
+description = "Unified development tools for SigmaOS, providing toolchain helpers, shell configurations, agent CLI, quick shell runner, and workspace management in a monorepo structure"
 
 [component.metadata]
 category = "sigmaos"
