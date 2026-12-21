@@ -10,3 +10,6 @@ description = "Unified development tools for SigmaOS, providing toolchain helper
 category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
+
+[maturity]
+status = "implemented"
