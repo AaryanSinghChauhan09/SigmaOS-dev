@@ -6,7 +6,7 @@ SigmaOS sigmaos-dev component
 
 SigmaOS-dev is a SigmaOS component. **Kind:** component · **Category:** sigmaos
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-dev`
 
 **Depends on:** (none)
 
