@@ -5,6 +5,7 @@
 - **Language:** Rust · **Maturity:** implemented
 - **Implementation:** Rust crate — 1 source file(s), ~23 non-empty LOC
 - **Tests:** none detected
+- **Provides:** `sigmaos-dev`
 
 ## Quick start
 
