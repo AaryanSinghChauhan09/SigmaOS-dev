@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [dev_Wiki](dev_Wiki.md) — SigmaOS-dev Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-dev — Development Plan
 
 ## Fleet
 
